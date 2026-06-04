@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'IBM Plex Sans Thai', 'Inter', sans-serif;
+  background: #050a15;
+  color: #e5e7eb;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #0a1224; }
+::-webkit-scrollbar-thumb { background: #18254a; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #1e3060; }
+
+/* Grid background for command center vibe */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.card {
+  @apply bg-bg-800 border border-bg-600/60 rounded-lg;
+}
+
+.card-hover {
+  @apply transition-all hover:border-dsi-cyan/50 hover:shadow-glow;
+}
+
+.btn {
+  @apply px-3 py-1.5 rounded-md text-sm font-medium transition-colors;
+}
+.btn-primary {
+  @apply bg-dsi-cyan/20 text-dsi-cyan border border-dsi-cyan/40 hover:bg-dsi-cyan/30;
+}
+.btn-ghost {
+  @apply text-gray-300 hover:bg-bg-700;
+}
+
+.label-chip {
+  @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium;
+}
+
+/* Leaflet dark overrides */
+.leaflet-container {
+  background: #050a15 !important;
+  outline: none;
+}
+.leaflet-control-attribution {
+  background: rgba(10, 18, 36, 0.8) !important;
+  color: #94a3b8 !important;
+}
+.leaflet-control-attribution a {
+  color: #22d3ee !important;
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #0a1224 !important;
+  color: #e5e7eb !important;
+  border: 1px solid #18254a;
+}
+
+/* Province choropleth tooltip (matches news_ai style but dark) */
+.leaflet-tooltip.province-label {
+  background: rgba(10, 18, 36, 0.96) !important;
+  border: 1px solid rgba(34, 211, 238, 0.3) !important;
+  color: #e5e7eb !important;
+  border-radius: 6px !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6), 0 0 12px rgba(34, 211, 238, 0.08) !important;
+  padding: 6px 8px !important;
+  font-weight: 500;
+}
+.leaflet-tooltip.province-label::before {
+  display: none !important;
+}
+
+/* Dark map controls (ซูม/fit) */
+.map-controls-row {
+  display: flex !important;
+  flex-direction: row !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  border: 1px solid rgba(34, 211, 238, 0.25) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), 0 0 10px rgba(34, 211, 238, 0.08) !important;
+  background: transparent !important;
+}
+.map-controls-row a {
+  width: 32px !important;
+  height: 32px !important;
+  background: rgba(10, 18, 36, 0.92) !important;
+  color: #94a3b8 !important;
+  border: none !important;
+  border-right: 1px solid rgba(34, 211, 238, 0.15) !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease;
+  backdrop-filter: blur(6px);
+}
+.map-controls-row a:last-child { border-right: none !important; }
+.map-controls-row a:hover {
+  background: rgba(34, 211, 238, 0.15) !important;
+  color: #22d3ee !important;
+}
+
+/* Pulsing dot for live indicators */
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #10b981;
+  border-radius: 50%;
+  animation: livePulse 1.6s ease-in-out infinite;
+}
+@keyframes livePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+  50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+}
+
+/* Incident pulse on War Room map (animates the leaflet SVG path) */
+.incident-pulse {
+  animation: incidentPulse 1.8s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes incidentPulse {
+  0%   { stroke-opacity: 0.9; fill-opacity: 0.25; stroke-width: 1.5; transform: scale(0.55); }
+  70%  { stroke-opacity: 0;   fill-opacity: 0;    stroke-width: 0.5; transform: scale(1.25); }
+  100% { stroke-opacity: 0;   fill-opacity: 0;    transform: scale(1.25); }
+}
+
+/* Ticker marquee */
+.ticker {
+  display: inline-block;
+  white-space: nowrap;
+  animation: tickerSlide 60s linear infinite;
+}
+@keyframes tickerSlide {
+  from { transform: translateX(0%); }
+  to { transform: translateX(-50%); }
+}

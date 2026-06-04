@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSI Intelligence System — เอกสารประกอบการหารือ</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 12mm 14mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: "Sarabun", "TH Sarabun New", "Tahoma", sans-serif;
+    color: #1a2230; font-size: 11.2px; line-height: 1.5; background: #fff;
+  }
+  .wrap { max-width: 800px; margin: 0 auto; }
+
+  /* ---- header ---- */
+  .head { display:flex; align-items:center; gap:14px; border-bottom: 2.5px solid #0a2a5e; padding-bottom: 10px; }
+  .emblem { width: 52px; height:52px; border-radius:50%; background:#0a2a5e; color:#d4a017;
+            display:flex; align-items:center; justify-content:center; font-weight:800; font-size:15px; flex-shrink:0; letter-spacing:.5px;}
+  .head h1 { font-size: 18px; color:#0a2a5e; line-height:1.2; }
+  .head .sub { font-size: 10.5px; color:#5a6a82; margin-top:2px; }
+  .head .meta { margin-left:auto; text-align:right; font-size:9.5px; color:#7a8aa0; }
+  .gold { color:#b8860b; }
+
+  h2 { font-size: 12.5px; color:#0a2a5e; margin: 14px 0 6px; padding-left:8px; border-left:3px solid #d4a017; }
+  .lead { background:#f4f7fc; border:1px solid #dde6f3; border-radius:6px; padding:9px 11px; font-size:11px; }
+  .lead b { color:#0a2a5e; }
+
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .box { border:1px solid #dde6f3; border-radius:6px; padding:8px 10px; }
+  .box .t { font-size:10px; color:#7a8aa0; text-transform:uppercase; letter-spacing:.05em; margin-bottom:3px; }
+
+  table { width:100%; border-collapse:collapse; font-size:10.3px; }
+  th { background:#0a2a5e; color:#fff; text-align:left; padding:4px 7px; font-weight:600; }
+  td { padding:3.5px 7px; border-bottom:1px solid #e6ecf5; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7faff; }
+  .ck { color:#0a8a4f; font-weight:700; }
+  .pa { color:#c77b0a; font-weight:700; }
+  .no { color:#9aa6b8; font-weight:700; }
+
+  .mods { display:grid; grid-template-columns:1fr 1fr; gap:5px 14px; font-size:10.4px; }
+  .mods div { padding-left:13px; position:relative; }
+  .mods div::before { content:"▸"; position:absolute; left:0; color:#d4a017; }
+  .mods b { color:#0a2a5e; }
+
+  .levels { display:flex; gap:5px; margin-top:4px; }
+  .lvl { flex:1; border-radius:4px; padding:5px 4px; text-align:center; color:#fff; font-size:8.8px; line-height:1.25; }
+
+  .phase { display:grid; grid-template-columns: 86px 1fr; gap:0; border:1px solid #dde6f3; border-radius:6px; overflow:hidden; }
+  .phase .ph { background:#0a2a5e; color:#fff; padding:7px 9px; font-weight:700; font-size:10.5px; display:flex; flex-direction:column; justify-content:center; }
+  .phase .ph small { font-weight:400; color:#bcd0ee; font-size:9px; }
+  .phase .pb { padding:7px 10px; font-size:10.2px; border-bottom:1px solid #e6ecf5; }
+  .phase .row { display:contents; }
+
+  .ask { background:#fff8e8; border:1px solid #f0deb0; border-radius:6px; padding:8px 11px; }
+  .ask li { margin:2px 0 2px 16px; font-size:10.6px; }
+  .ask b{color:#0a2a5e;}
+
+  .foot { margin-top:12px; border-top:1px solid #dde6f3; padding-top:7px; font-size:9px; color:#8a98ad; display:flex; justify-content:space-between; }
+  .pgbreak { page-break-before: always; }
+  ul.tight li { margin: 1.5px 0 1.5px 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <div class="emblem">DSI</div>
+    <div>
+      <h1>DSI Intelligence System <span class="gold">·</span> ระบบข่าวกรองอัจฉริยะ</h1>
+      <div class="sub">เอกสารประกอบการหารือ — แนวทางพัฒนาระบบการข่าวและการกระจายข่าวสู่หน่วยปฏิบัติการ</div>
+    </div>
+    <div class="meta">
+      เสนอเพื่อหารือ<br><b style="color:#0a2a5e">Working Prototype</b><br>มิ.ย. 2569
+    </div>
+  </div>
+
+  <h2>1 · เป้าหมายร่วม</h2>
+  <div class="lead">
+    ยกระดับ DSI เป็น <b>“ศูนย์ข้อมูลอาชญากรรมแห่งชาติ”</b> — รวมข่าวจากหลายแหล่งเข้าศูนย์กลาง
+    วิเคราะห์ด้วย AI ออกภาพรวมและเชิงลึก คาดการณ์แนวโน้มคดี และ<b>กระจายข่าว/สั่งการลงหน่วยปฏิบัติการแต่ละจุดทั่วประเทศ</b>
+    พร้อมติดตามผลแบบครบวงจร (closed-loop) บนแพลตฟอร์มเดียว
+  </div>
+
+  <h2>2 · โจทย์ปัจจุบัน → ทางออก</h2>
+  <div class="two">
+    <div class="box">
+      <div class="t">สภาพปัจจุบัน (Pain)</div>
+      <ul class="tight">
+        <li>ข่าว/ข้อมูลกระจายเป็นไฟล์ <b>Excel</b> แยกกันใน <b>~10 ศูนย์ข่าว</b></li>
+        <li>ไม่มีศูนย์กลางรวม · ค้นข้ามแหล่งยาก · ไม่มีชั้นความลับเชิงระบบ</li>
+        <li>การกระจายข่าวสู่หน่วยและการติดตามผลทำด้วยมือ</li>
+      </ul>
+    </div>
+    <div class="box">
+      <div class="t">ทางออกที่เสนอ</div>
+      <ul class="tight">
+        <li><b>Platform กลาง</b> รวมข่าวทุกแหล่ง + จัดชั้นความลับ 5 ระดับ</li>
+        <li>AI ช่วยกรอง/วิเคราะห์/เชื่อมโยง + แผนที่ภาพรวมราย เขต/ภาค</li>
+        <li><b>กระจาย/สั่งการลงหน่วย</b> + แจ้งเตือนเป็นงาน (Todo) + วัด KPI รายคน</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>3 · ความต้องการ ↔ ความพร้อมของระบบ (ทำการบ้านมาแล้ว)</h2>
+  <table>
+    <tr><th style="width:42%">สิ่งที่ต้องการ</th><th style="width:9%">สถานะ</th><th>ในระบบ (prototype)</th></tr>
+    <tr><td>Platform กลางรวม Excel / 10 ศูนย์ข่าว</td><td class="ck">พร้อม</td><td>โครงทั้งระบบออกแบบเพื่อสิ่งนี้</td></tr>
+    <tr><td>กระจายข่าว/สั่งการลงหน่วยแต่ละจุด</td><td class="ck">พร้อม</td><td>หน้า “กระจายข่าว” + War Room</td></tr>
+    <tr><td>เครือข่ายหน่วย/ศูนย์ภูมิภาค (DSI Station)</td><td class="ck">พร้อม</td><td>หน้า “หน่วยปฏิบัติการ” (อิงโครงสร้างจริง)</td></tr>
+    <tr><td>ชั้นความลับ 5 ระดับ + คุมสิทธิ์เข้าถึง</td><td class="ck">พร้อม</td><td>ป้ายชั้นความลับ + ปกปิดข่าวเกินสิทธิ์</td></tr>
+    <tr><td>KPI / ติดตามผลงานเจ้าหน้าที่รายคน</td><td class="ck">พร้อม</td><td>หน้า “KPI เจ้าหน้าที่” + leaderboard</td></tr>
+    <tr><td>Alert เตือน → สร้างงาน (Todo) มอบหมาย</td><td class="ck">พร้อม</td><td>หน้า “แจ้งเตือน &amp; Todo”</td></tr>
+    <tr><td>แผนที่ภาพรวมราย เขต/ภาค</td><td class="ck">พร้อม</td><td>Command Center + War Room</td></tr>
+    <tr><td>วิเคราะห์ความเชื่อมโยง (แนว IBM i2 / iBase)</td><td class="ck">พร้อม</td><td>หน้า “Entity Graph”</td></tr>
+    <tr><td>เชื่อมหน่วยภายนอก (ปปง./กสทช./ตร./ทะเบียนราษฎร)</td><td class="pa">บางส่วน</td><td>มีจุดประสาน · ต่อ API จริงใน Phase ถัดไป</td></tr>
+    <tr><td>Forecasting แนวโน้มคดีด้วย AI</td><td class="pa">บางส่วน</td><td>มี AI Agent · ขยายเป็นพยากรณ์ Phase 2</td></tr>
+    <tr><td>MOU/บริหารแหล่งข่าว + อ้างอิงที่มาได้</td><td class="no">วางแผน</td><td>ออกแบบไว้ · พัฒนา Phase 2</td></tr>
+  </table>
+
+  <h2>4 · โมดูลที่ทำเป็น Prototype ใช้งานได้แล้ว</h2>
+  <div class="mods">
+    <div><b>War Room</b> — แผนผังกำลัง + ปฏิบัติการสด + สั่งการ</div>
+    <div><b>กระจายข่าว</b> — ส่งข่าว/สั่งการ → ติดตาม รับทราบ/ดำเนินการ/รายงานกลับ</div>
+    <div><b>หน่วยปฏิบัติการ</b> — เครือข่ายหน่วย DSI + ศูนย์ภาค + Station ชายแดน</div>
+    <div><b>แจ้งเตือน &amp; Todo</b> — งานเข้า → มอบหมายเจ้าหน้าที่ → ติดตาม</div>
+    <div><b>KPI เจ้าหน้าที่</b> — ผลงานรายคน คดีรับ/ปิด/ค้าง · SLA</div>
+    <div><b>Cyber Agent (OSINT)</b> — AI เฝ้าแหล่งข่าวสายเปิด 24/7</div>
+    <div><b>Case Intelligence</b> — สำนวนคดี + สรุปด้วย AI + timeline</div>
+    <div><b>Entity Graph</b> — เครือข่ายบุคคล/บัญชี/เบอร์ เชื่อมโยง</div>
+  </div>
+
+  <h2>5 · ชั้นความลับของข่าว — 5 ระดับ (คุมการมองเห็นต่อ user)</h2>
+  <div class="levels">
+    <div class="lvl" style="background:#10985f">① ข่าวเปิด<br><small>ทุกคน</small></div>
+    <div class="lvl" style="background:#1f9bb5">② ลับ<br><small>จนท.รัฐ</small></div>
+    <div class="lvl" style="background:#7c5fd0">③ แหล่งข่าว<br><small>จำกัด</small></div>
+    <div class="lvl" style="background:#d4920a">④ ลับมาก<br><small>เฉพาะเจาะจง</small></div>
+    <div class="lvl" style="background:#c5302f">⑤ ลับที่สุด<br><small>อธิบดี/รอง</small></div>
+  </div>
+
+  <!-- page 2 -->
+  <div class="pgbreak"></div>
+
+  <h2>6 · แผนการดำเนินงานเป็น Phase (ผูกกับกรอบงบประมาณ)</h2>
+  <div class="phase">
+    <div class="row">
+      <div class="ph">ก้อนแรก<br><small>ปีงบ 2570</small></div>
+      <div class="pb"><b>เริ่มต้น · ~10–20 ล้านบาท (พร้อมเริ่ม 1 ต.ค.)</b> — วาง Platform กลาง, นำเข้าข่าวจาก 10 ศูนย์, ชั้นความลับ 5 ระดับ + สิทธิ์เข้าถึง, War Room/กระจายข่าว/หน่วย, KPI, Alert→Todo, แผนที่</div>
+    </div>
+    <div class="row">
+      <div class="ph">Phase 1<br><small>ปีงบ 2571</small></div>
+      <div class="pb"><b>เชื่อมข้อมูลจริง</b> — ต่อ API หน่วยภายนอก (ปปง./กสทช./ตร./ทะเบียนราษฎร), Entity resolution, OSINT pipeline จริง, SSO + สิทธิ์ตามชั้นยศ, จัดเก็บข้อมูลแบบจัดชั้น/ประหยัด storage</div>
+    </div>
+    <div class="row">
+      <div class="ph" style="border-bottom:none">Phase 2<br><small>ปีงบ 2572</small></div>
+      <div class="pb" style="border-bottom:none"><b>ปัญญาขั้นสูง</b> — Forecasting แนวโน้มคดีด้วย AI, บริหารแหล่งข่าว/MOU, รายงานเชิงลึกอัตโนมัติ, mobile ภาคสนาม, ขยายเชื่อม 170+ หน่วยงาน (DSI Connect)</div>
+    </div>
+  </div>
+  <div style="font-size:9px;color:#8a98ad;margin-top:4px;">* กรอบปี/วงเงินเป็นค่าตั้งต้นเพื่อหารือ — ปรับตามนโยบายและงบจริงของกรม</div>
+
+  <h2>7 · ประเด็น/คำถามที่จะหารือในที่ประชุม</h2>
+  <div class="ask">
+    <ul style="list-style:none">
+      <li>1 · <b>แหล่งข่าวตั้งต้น</b> — 10 ศูนย์ข่าวมีข้อมูลรูปแบบใดบ้าง (Excel/ระบบเดิม) และข่าวกลุ่มใดสำคัญสุด?</li>
+      <li>2 · <b>ชั้นความลับ &amp; สิทธิ์</b> — ใช้ระดับชั้นยศ/ตำแหน่งเป็นเกณฑ์การเข้าถึงอย่างไร ใครเห็นชั้น “ลับที่สุด”?</li>
+      <li>3 · <b>หน่วยปลายทาง</b> — ขอบเขตหน่วยที่ต้องกระจายข่าวถึง (กอง/ศูนย์ภาค/Station/หน่วยภายนอก)?</li>
+      <li>4 · <b>เชื่อมข้อมูลภายนอก</b> — หน่วยใดมี MOU/ช่องทางพร้อมเชื่อมก่อน (ปปง./กสทช./ทะเบียนราษฎร)?</li>
+      <li>5 · <b>KPI</b> — ตัวชี้วัดผลงานเจ้าหน้าที่ที่กรมอยากวัดจริง และเชื่อมระบบ HR เดิมหรือไม่?</li>
+      <li>6 · <b>ขอบเขต Phase แรก &amp; งบ</b> — ยืนยันกรอบวงเงิน/ไทม์ไลน์ และของที่ต้องเห็นผลก่อน 1 ต.ค.</li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    <span>DSI Intelligence System · Working Prototype — ข้อมูลตัวอย่างเพื่อการสาธิต</span>
+    <span>เอกสารภายใน · เพื่อการหารือ</span>
+  </div>
+
+</div>
+</body>
+</html>
